@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>India Map Quiz - Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    svg {
+      width: 90%;
+      height: auto;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+    }
+    .state {
+      fill: #e0e0e0;
+      stroke: #000;
+      stroke-width: 0.5;
+      cursor: pointer;
+    }
+    .state:hover { fill: #90caf9; }
+    .correct { fill: green !important; }
+    .wrong { fill: red !important; }
+  </style>
+</head>
+<body>
+  <h2 id="question">Loading...</h2>
+  <p>Click on the correct state</p>
+
+  <!-- SVG Map Demo -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="65 55 200 200">
+    <!-- Rajasthan -->
+    <path id="INRJ" class="state" d="M100,100 L130,100 L130,130 L100,130 Z"/>
+    <!-- Haryana -->
+    <path id="INHR" class="state" d="M140,90 L160,90 L160,110 L140,110 Z"/>
+    <!-- Gujarat -->
+    <path id="INGJ" class="state" d="M90,140 L120,140 L120,160 L90,160 Z"/>
+  </svg>
+
+  <script>
+    const states = [
+      {id: "INRJ", name: "Rajasthan"},
+      {id: "INHR", name: "Haryana"},
+      {id: "INGJ", name: "Gujarat"}
+    ];
+
+    let currentState = null;
+
+    function newQuestion() {
+      currentState = states[Math.floor(Math.random() * states.length)];
+      document.getElementById("question").textContent = 
+        "Find: " + currentState.name;
+    }
+
+    states.forEach(st => {
+      document.getElementById(st.id).addEventListener("click", function() {
+        if (st.id === currentState.id) {
+          this.classList.add("correct");
+          setTimeout(() => {
+            this.classList.remove("correct");
+            newQuestion();
+          }, 1000);
+        } else {
+          this.classList.add("wrong");
+          setTimeout(() => this.classList.remove("wrong"), 1000);
+        }
+      });
+    });
+
+    newQuestion();
+  </script>
+</body>
+</html>
